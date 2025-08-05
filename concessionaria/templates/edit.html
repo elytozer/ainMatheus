@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Veículo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Editar Veículo</h1>
+    <form method="POST">
+        <label>Tipo:</label>
+        <select name="tipo" required>
+            <option value="Carro" {% if veiculo.tipo == 'Carro' %}selected{% endif %}>Carro</option>
+            <option value="Moto" {% if veiculo.tipo == 'Moto' %}selected{% endif %}>Moto</option>
+        </select>
+        <label>Cor:</label>
+        <input type="text" name="cor" value="{{ veiculo.cor }}" required>
+        <label>Modelo:</label>
+        <input type="text" name="modelo" value="{{ veiculo.modelo }}" required>
+        <label>Ano de Fabricação:</label>
+        <input type="number" name="ano_fabricacao" value="{{ veiculo.ano_fabricacao }}" required>
+        <label>Ano de Emplacamento:</label>
+        <input type="number" name="ano_emplacamento" value="{{ veiculo.ano_emplacamento }}" required>
+        <label>Marca:</label>
+        <input type="text" name="marca" value="{{ veiculo.marca }}" required>
+        <label>Quilometragem:</label>
+        <input type="number" name="quilometragem" value="{{ veiculo.quilometragem }}" required>
+        <button type="submit">Salvar</button>
+        <a href="{{ url_for('index') }}">Cancelar</a>
+    </form>
+</body>
+</html>
